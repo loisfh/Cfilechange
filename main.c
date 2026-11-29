@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-void testFonction()
+void main()
 {
     FILE *fichier = NULL;
     fichier = fopen("test.txt", "r");
@@ -13,11 +13,13 @@ void testFonction()
         return;
     }
     else{
-        while (fgets(ligne, sizeof(ligne),fichier) != NULL)
+        while (fgets(ligne, 256,fichier) != NULL)
         {
             printf("%s", ligne);
         }
         
-        fclose(fichier);
+        
     }
+    fclose(fichier);
+    free(ligne);
 }
